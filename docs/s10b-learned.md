@@ -1,6 +1,6 @@
 # S10b learned and earned
 
-Read on 2026-11-30 from DigitalCurrensy/archhold main `27fad8e6257c0f072e3c131e951b1a190fdf8c59`.
+Read on 2026-11-30 from DigitalCurrensy/archhold main `27fad8e6257c0f072e3c131e951b1a190fdf8c59`. Alignment commit `ea6604c3d64ea128d154703ddc9fd42f57dcbd3a`. Local result: 47 passed, 0 failed (35 in tests.test_kernel, 12 in tests.test_align).
 
 ## Skills
 
