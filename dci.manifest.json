@@ -1,0 +1,106 @@
+{
+  "name": "archhold",
+  "repo": "DigitalCurrensy/archhold",
+  "track": "track-2",
+  "vertical": "structural-roof",
+  "concept_note": "DigitalCurrensy/dci-concept-ledger MASTER.json at 049670cca086fa75bb7c0738ff573dfcd756de7c lists DigitalCurrensy/archhold as untriaged. The notes say Concept UNKNOWN. Verdict UNKNOWN. There is no parent row. This file does not invent a concept_id.",
+  "observed_at": "2026-11-30",
+  "pin_source": "GitHub branches API commit.sha for refs/heads/main, re-read 2026-11-30. git ls-remote from this checkout returned Repository not found.",
+  "houses": {
+    "schema-house": {
+      "repo": "DigitalCurrensy/schema-house",
+      "ref": "refs/heads/main",
+      "sha": "1c9297325887cc9323528aff7cc9653964f78203"
+    },
+    "api-house": {
+      "repo": "DigitalCurrensy/api-house",
+      "ref": "refs/heads/main",
+      "sha": "dbdf25ae145c1a7cc3f2cf13454ddb14bb142269"
+    },
+    "data-house": {
+      "repo": "DigitalCurrensy/data-house",
+      "ref": "refs/heads/main",
+      "sha": "16d8b2d9c4f264e68ac900c30b3bbe482a7177e5"
+    },
+    "model-house": {
+      "repo": "DigitalCurrensy/model-house",
+      "ref": "refs/heads/main",
+      "sha": "7b952c7b145afb69448824ffb8634badc53dd5ee"
+    },
+    "media-house": {
+      "repo": "DigitalCurrensy/media-house",
+      "ref": "refs/heads/main",
+      "sha": "dbf36d9e9ed2f1ba7a145b0a3b99fbe1e0304b64"
+    },
+    "infra-house": {
+      "repo": "DigitalCurrensy/infra-house",
+      "ref": "refs/heads/main",
+      "sha": "518328609f1a9f1e9093300a15bdb4639e9c42ba"
+    },
+    "eval-house": {
+      "repo": "DigitalCurrensy/eval-house",
+      "ref": "refs/heads/main",
+      "sha": "db664586e9c44b2fb8888feff9b31ae60ec617fc"
+    },
+    "compliance-house": {
+      "repo": "DigitalCurrensy/compliance-house",
+      "ref": "refs/heads/main",
+      "sha": "6f1822bc5e1e04f3506ea25abf862c27a10b1d7b"
+    },
+    "gtm-house": {
+      "repo": "DigitalCurrensy/gtm-house",
+      "ref": "refs/heads/main",
+      "sha": "ff7ad6697ec955dc7a5cb93c7b10dcffa2af38cb"
+    },
+    "ui-house": {
+      "repo": "DigitalCurrensy/ui-house",
+      "ref": "refs/heads/main",
+      "sha": "3334fbf351bc34d6974c9f0704df794c67526b11"
+    },
+    "ux-house": {
+      "repo": "DigitalCurrensy/ux-house",
+      "ref": "refs/heads/main",
+      "sha": "81675ca5fb7d7497dce0b833e7b5e730389b9326"
+    }
+  },
+  "lane_locks": {
+    "law": [
+      "AGENTS.md",
+      "llms.txt",
+      "docs/s10b-learned.md",
+      "docs/brand.md",
+      "docs/whitepaper.md"
+    ],
+    "pins": [
+      "dci.manifest.json",
+      "contracts/house-pins.json",
+      "contracts/ledger-binding.json"
+    ],
+    "envelope": [
+      "vendor/schema-house/PROVENANCE.json",
+      "vendor/schema-house/docs/contracts/DciEventEnvelope.v2.1.schema.json",
+      "src/archhold/align.py"
+    ],
+    "cli": [
+      "src/archhold/__main__.py",
+      "tests/test_align.py",
+      ".githooks/pre-commit"
+    ],
+    "prose": [
+      "README.md",
+      "src/archhold/__init__.py"
+    ]
+  },
+  "auth": "No sign-in surface. This library opens no account. A later sign-in must be DigitalCurrensy/dci-auth on Cloudflare Workers, D1, and WebCrypto.",
+  "aio_geo_gate": "No HTTP server and no public page route. llms.txt is a repo file. @aio-geo/cli was not run.",
+  "pqc_tls_enabled": false,
+  "rollback_command": "git revert --no-edit <merge-commit-of-this-pr>",
+  "ip_deposit": {
+    "none_reason": "No shared package, schema, or skill moved. The envelope file is a pinned copy with vendor/schema-house/PROVENANCE.json. concept_id is UNKNOWN, so nothing was added to the concept ledger."
+  },
+  "self_base": {
+    "repo": "DigitalCurrensy/archhold",
+    "ref": "refs/heads/main",
+    "sha": "27fad8e6257c0f072e3c131e951b1a190fdf8c59"
+  }
+}

@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""ARCHHOLD — the arch is the keep. Score the roof against the span."""
+"""ARCHHOLD. The arch is the keep. Score the roof against the span."""
 
 from .arch import hold
 from .counsel import HOEK, THERMAL, compile_counsel, thermal_delta_k, trap_hoek_run, trap_thermal_as_roof

@@ -1,0 +1,12 @@
+{
+  "ledger_repo": "DigitalCurrensy/dci-concept-ledger",
+  "ledger_sha": "049670cca086fa75bb7c0738ff573dfcd756de7c",
+  "ledger_path": "MASTER.json",
+  "repo_index_path": "MASTER.json",
+  "repo": "DigitalCurrensy/archhold",
+  "status": "untriaged",
+  "concept_id": null,
+  "parent": null,
+  "notes": "Concept UNKNOWN. Verdict UNKNOWN.",
+  "read_on": "2026-11-30"
+}

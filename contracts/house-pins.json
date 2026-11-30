@@ -1,0 +1,68 @@
+{
+  "read_on": "2026-11-30",
+  "method": "GitHub branches API commit.sha on refs/heads/main, one read per house",
+  "ls_remote": "git ls-remote from this checkout returned Repository not found for these private repos",
+  "wave_lockfile": {
+    "repo": "DigitalCurrensy/dci-concept-ledger",
+    "pr": 33,
+    "commit": "e9c3a54e4bc4c6b755da63c475d3e6a4de2bb947",
+    "path": "waves/2026-11-30.json"
+  },
+  "houses": {
+    "schema-house": {
+      "repo": "DigitalCurrensy/schema-house",
+      "ref": "refs/heads/main",
+      "sha": "1c9297325887cc9323528aff7cc9653964f78203"
+    },
+    "api-house": {
+      "repo": "DigitalCurrensy/api-house",
+      "ref": "refs/heads/main",
+      "sha": "dbdf25ae145c1a7cc3f2cf13454ddb14bb142269"
+    },
+    "data-house": {
+      "repo": "DigitalCurrensy/data-house",
+      "ref": "refs/heads/main",
+      "sha": "16d8b2d9c4f264e68ac900c30b3bbe482a7177e5"
+    },
+    "model-house": {
+      "repo": "DigitalCurrensy/model-house",
+      "ref": "refs/heads/main",
+      "sha": "7b952c7b145afb69448824ffb8634badc53dd5ee"
+    },
+    "media-house": {
+      "repo": "DigitalCurrensy/media-house",
+      "ref": "refs/heads/main",
+      "sha": "dbf36d9e9ed2f1ba7a145b0a3b99fbe1e0304b64"
+    },
+    "infra-house": {
+      "repo": "DigitalCurrensy/infra-house",
+      "ref": "refs/heads/main",
+      "sha": "518328609f1a9f1e9093300a15bdb4639e9c42ba"
+    },
+    "eval-house": {
+      "repo": "DigitalCurrensy/eval-house",
+      "ref": "refs/heads/main",
+      "sha": "db664586e9c44b2fb8888feff9b31ae60ec617fc"
+    },
+    "compliance-house": {
+      "repo": "DigitalCurrensy/compliance-house",
+      "ref": "refs/heads/main",
+      "sha": "6f1822bc5e1e04f3506ea25abf862c27a10b1d7b"
+    },
+    "gtm-house": {
+      "repo": "DigitalCurrensy/gtm-house",
+      "ref": "refs/heads/main",
+      "sha": "ff7ad6697ec955dc7a5cb93c7b10dcffa2af38cb"
+    },
+    "ui-house": {
+      "repo": "DigitalCurrensy/ui-house",
+      "ref": "refs/heads/main",
+      "sha": "3334fbf351bc34d6974c9f0704df794c67526b11"
+    },
+    "ux-house": {
+      "repo": "DigitalCurrensy/ux-house",
+      "ref": "refs/heads/main",
+      "sha": "81675ca5fb7d7497dce0b833e7b5e730389b9326"
+    }
+  }
+}
