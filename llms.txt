@@ -1,0 +1,9 @@
+# archhold
+
+Local plane-stress load factor for one small rectangular roof supplied by the caller.
+
+The command is `python -m archhold`. A csv of span_m, roof_m, tensile_mpa, and crack prints one word per row: missing, thin, wide, weak, crack, load, or ok. Ok is not a keep. Full burial does not balance. `verify` checks an Ed25519 signature of the worked line. The signature is of the bytes. It is not a stamp.
+
+This library does not open a network connection, does not take an account, and does not sell LLM rankings.
+
+License: Apache-2.0. Owner: Digital Currensy Inc.

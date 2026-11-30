@@ -30,6 +30,10 @@ from .fea import fea_line
 COLUMNS = ("span_m", "roof_m", "tensile_mpa", "crack")
 
 
+class CatalogError(ValueError):
+    """The csv header is not the roof catalog."""
+
+
 def _cell(row: dict[str, str | None], name: str) -> str:
     value = row.get(name)
     if value is None:
@@ -73,6 +77,37 @@ def score_row(row: dict[str, str | None]) -> str:
 
 
 from .record import finish
+
+
+def load_catalog(path: Path) -> tuple[list[str], list[str]]:
+    with path.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        names = [name.strip() for name in (reader.fieldnames or [])]
+        allowed = {tuple(COLUMNS), tuple(COLUMNS) + ("depth_m",)}
+        if tuple(names) not in allowed:
+            raise CatalogError("csv columns must be span_m,roof_m,tensile_mpa,crack")
+        strength = f"{ucs_mass_mpa():.10g}"
+        lines: list[str] = []
+        words: list[str] = []
+        for row in reader:
+            if all(not (value or "").strip() for value in row.values()):
+                continue
+            span = _optional_float(_cell(row, "span_m"))
+            roof = _optional_float(_cell(row, "roof_m"))
+            tensile = _optional_float(_cell(row, "tensile_mpa"))
+            crack = _bool(_cell(row, "crack"))
+            depth = _optional_float(_cell(row, "depth_m")) if "depth_m" in names else None
+            word = hold(span, roof, tensile, crack, depth)
+            if depth is None:
+                lith = "unset"
+            else:
+                lith = _show(lithostatic_mpa(depth)) if depth >= 0 else "bad"
+            lines.append(
+                f"{word} span={_show(span)} roof={_show(roof)} tensile={_show(tensile)} "
+                f"crack={'true' if crack else 'false'} ucs={strength} lithostatic={lith}"
+            )
+            words.append(word)
+    return lines, words
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -127,41 +162,48 @@ def main(argv: list[str] | None = None) -> int:
             print("not a mesh", file=sys.stderr)
             return 2
         return 0
+    if args and args[0] == "envelope":
+        from .align import dumps, envelope_refusal
+
+        print(dumps(envelope_refusal()))
+        return 1
+    if args and args[0] == "traction":
+        from .align import dumps, traction_status
+
+        print(dumps(traction_status()))
+        return 1
+    if args and args[0] == "receipt":
+        from .align import dumps, receipt_document
+
+        if len(args) != 2:
+            print("usage: python -m archhold receipt <csv>", file=sys.stderr)
+            return 2
+        path = Path(args[1])
+        try:
+            lines, words = load_catalog(path)
+        except OSError:
+            print("csv could not be read", file=sys.stderr)
+            return 2
+        except CatalogError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        document = receipt_document(
+            "archhold",
+            "Ok is not a keep. Full burial does not balance.",
+            lines,
+            words,
+        )
+        print(dumps(document))
+        return int(document["exit"])
     if len(args) != 1:
         print("usage: python -m archhold <csv>", file=sys.stderr)
         return 2
     path = Path(args[0])
-    with path.open(newline="", encoding="utf-8") as handle:
-        reader = csv.DictReader(handle)
-        names = [name.strip() for name in (reader.fieldnames or [])]
-        allowed = {tuple(COLUMNS), tuple(COLUMNS) + ("depth_m",)}
-        if tuple(names) not in allowed:
-            print(
-                "csv columns must be span_m,roof_m,tensile_mpa,crack",
-                file=sys.stderr,
-            )
-            return 2
-        strength = f"{ucs_mass_mpa():.10g}"
-        lines: list[str] = []
-        words: list[str] = []
-        for row in reader:
-            if all(not (value or "").strip() for value in row.values()):
-                continue
-            span = _optional_float(_cell(row, "span_m"))
-            roof = _optional_float(_cell(row, "roof_m"))
-            tensile = _optional_float(_cell(row, "tensile_mpa"))
-            crack = _bool(_cell(row, "crack"))
-            depth = _optional_float(_cell(row, "depth_m")) if "depth_m" in names else None
-            word = hold(span, roof, tensile, crack, depth)
-            if depth is None:
-                lith = "unset"
-            else:
-                lith = _show(lithostatic_mpa(depth)) if depth >= 0 else "bad"
-            lines.append(
-                f"{word} span={_show(span)} roof={_show(roof)} tensile={_show(tensile)} "
-                f"crack={'true' if crack else 'false'} ucs={strength} lithostatic={lith}"
-            )
-            words.append(word)
+    try:
+        lines, words = load_catalog(path)
+    except CatalogError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     return finish("archhold", "Ok is not a keep. Full burial does not balance.", lines, as_json, words)
 
 
