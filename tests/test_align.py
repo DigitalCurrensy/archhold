@@ -46,14 +46,14 @@ from archhold.align import (  # noqa: E402
 from archhold.record import record  # noqa: E402
 
 PINS = {
-    "schema-house": "1c9297325887cc9323528aff7cc9653964f78203",
+    "schema-house": "a67042a42e52fc0a8d9c16b9f56814faf17b6c23",
     "api-house": "dbdf25ae145c1a7cc3f2cf13454ddb14bb142269",
     "data-house": "16d8b2d9c4f264e68ac900c30b3bbe482a7177e5",
     "model-house": "7b952c7b145afb69448824ffb8634badc53dd5ee",
     "media-house": "dbf36d9e9ed2f1ba7a145b0a3b99fbe1e0304b64",
     "infra-house": "518328609f1a9f1e9093300a15bdb4639e9c42ba",
     "eval-house": "db664586e9c44b2fb8888feff9b31ae60ec617fc",
-    "compliance-house": "6f1822bc5e1e04f3506ea25abf862c27a10b1d7b",
+    "compliance-house": "63f257e4b6f8bb923faba5e8df91e84bbe32bcbb",
     "gtm-house": "ff7ad6697ec955dc7a5cb93c7b10dcffa2af38cb",
     "ui-house": "3334fbf351bc34d6974c9f0704df794c67526b11",
     "ux-house": "81675ca5fb7d7497dce0b833e7b5e730389b9326",
@@ -65,7 +65,7 @@ class AlignTests(unittest.TestCase):
         self.assertEqual(schema_bytes_sha256(), SCHEMA_SHA256)
         provenance = json.loads((ROOT / "vendor" / "schema-house" / "PROVENANCE.json").read_text(encoding="utf-8"))
         self.assertEqual(provenance["sha256"], SCHEMA_SHA256)
-        self.assertEqual(provenance["sha"], "1c9297325887cc9323528aff7cc9653964f78203")
+        self.assertEqual(provenance["sha"], "a67042a42e52fc0a8d9c16b9f56814faf17b6c23")
         self.assertEqual(provenance["repo"], "DigitalCurrensy/schema-house")
 
     def test_envelope_refuses_archhold(self) -> None:

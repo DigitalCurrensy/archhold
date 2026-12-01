@@ -12,7 +12,7 @@
     "schema-house": {
       "repo": "DigitalCurrensy/schema-house",
       "ref": "refs/heads/main",
-      "sha": "1c9297325887cc9323528aff7cc9653964f78203"
+      "sha": "a67042a42e52fc0a8d9c16b9f56814faf17b6c23"
     },
     "api-house": {
       "repo": "DigitalCurrensy/api-house",
@@ -47,7 +47,7 @@
     "compliance-house": {
       "repo": "DigitalCurrensy/compliance-house",
       "ref": "refs/heads/main",
-      "sha": "6f1822bc5e1e04f3506ea25abf862c27a10b1d7b"
+      "sha": "63f257e4b6f8bb923faba5e8df91e84bbe32bcbb"
     },
     "gtm-house": {
       "repo": "DigitalCurrensy/gtm-house",

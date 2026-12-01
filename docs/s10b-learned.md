@@ -22,7 +22,7 @@ The law block in `AGENTS.md` is the 2026-11-30 block with the repo name archhold
 
 concept_id stays absent. Ledger `049670cca086fa75bb7c0738ff573dfcd756de7c` `MASTER.json` repo index says untriaged and Concept UNKNOWN. Inventing an integer would fail the ledger check and would be a false row.
 
-The envelope copy is schema-house main `1c9297325887cc9323528aff7cc9653964f78203` file `docs/contracts/DciEventEnvelope.v2.1.schema.json` sha256 `f04833d6239e7fe665cdd06ca7c1c369ffb4550428706bdc55438f471182510f`. Instance version is 2. The product enum has no archhold value, so `envelope_refusal` returns accepted false.
+The envelope copy is schema-house main `a67042a42e52fc0a8d9c16b9f56814faf17b6c23` file `docs/contracts/DciEventEnvelope.v2.1.schema.json` sha256 `f04833d6239e7fe665cdd06ca7c1c369ffb4550428706bdc55438f471182510f`. Instance version is 2. The product enum has no archhold value, so `envelope_refusal` returns accepted false.
 
 House pins are the 11 main SHAs re-read from the GitHub branches API on 2026-11-30. They match concept-ledger draft PR 33 commit `e9c3a54e4bc4c6b755da63c475d3e6a4de2bb947`.
 
